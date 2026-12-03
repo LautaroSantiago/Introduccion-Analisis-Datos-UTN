@@ -12,6 +12,7 @@ Apuntes de cursada y material de clase de la materia **Introducción al Análisi
 
 [![Ver Guía de Estudio](https://img.shields.io/badge/📘_Guía_de_Estudio-Primer_parcial-2EA44F?style=for-the-badge)](https://github.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/blob/master/Material/Guia_Estudio_Analisis_de_Datos.md)
 [![Ver Guía de Estudio Extendida](https://img.shields.io/badge/📗_Guía_Extendida-Primer_parcial-2EA44F?style=for-the-badge)](https://github.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/blob/master/Material/Guia_Estudio_Analisis_de_Datos_Extendida.md)
+[![Ver PDF](https://img.shields.io/badge/📕_Guía-Guía_Unificada-2EA44F?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/Guia_Estudio_Unificada_Analisis_de_Datos.pdf)
 
 </p>
 
@@ -107,7 +108,17 @@ Apuntes de cursada y material de clase de la materia **Introducción al Análisi
   - [<font color="#1A7F37">Diagnóstico de los supuestos (después de construir el modelo)</font>](#clase-10-diagnostico)
   - [<font color="#1A7F37">Regresión mediante árboles de decisión</font>](#clase-10-arboles)
   - [<font color="#1A7F37">Métricas para comparar modelos de regresión</font>](#clase-10-metricas)
-- [<font color="#8250DF"><strong>Clase 11 — 13/11 · Modelos de regresión</strong></font>](#clase-11) *(pendiente)*
+- [<font color="#1A7F37"><strong>Clase 11 — 13/11 · Árboles de decisión y modelos de ensamble</strong></font>](#clase-11)
+  - [<font color="#9A6700">Novedades del TP final (entrega, grupos, metodología)</font>](#clase-11-tp)
+  - [<font color="#1A7F37">Introducción: definición de Mitchell</font>](#clase-11-mitchell)
+  - [<font color="#1A7F37">Anatomía de un árbol de decisión</font>](#clase-11-anatomia)
+  - [<font color="#1A7F37">Construcción del árbol e hiperparámetros</font>](#clase-11-algoritmo)
+  - [<font color="#1A7F37">Entropía y ganancia de información</font>](#clase-11-entropia)
+  - [<font color="#9A6700">Sobreajuste</font>](#clase-11-sobreajuste)
+  - [<font color="#1A7F37">Trade-off sesgo–varianza</font>](#clase-11-sesgo-varianza)
+  - [<font color="#9A6700">Modelos de ensamble: Random Forest y Boosting</font>](#clase-11-ensambles)
+  - [<font color="#1A7F37">Librerías</font>](#clase-11-librerias)
+  - [<font color="#9A6700">Defensa y correcciones del TP</font>](#clase-11-defensa)
 - [<font color="#8250DF"><strong>Clase 12 — 20/11 · Modelos de clustering</strong></font>](#clase-12) *(pendiente)*
 - [<font color="#9A6700"><strong>🟣 27/11 · Defensa TP final</strong></font>](#eval-27-11)
 - [<font color="#9A6700"><strong>🟣 4/12 · Recuperatorio TP final</strong></font>](#eval-4-12)
@@ -132,7 +143,7 @@ Apuntes de cursada y material de clase de la materia **Introducción al Análisi
 |---|---|---|
 | Primer parcial | 2/10 | Teórico y virtual |
 | Recuperatorio 1er parcial | 16/10 | Presencial. *⚠️ Mismos temas y misma modalidad que el primer parcial, sumando el contenido de la [Clase 7](#clase-7) (visualización de datos).* |
-| Segundo parcial (TP final) | Entrega 27/11 | Informe grupal (3 personas) utilizando las bases de la Encuesta Permanente de Hogares (INDEC). No se evalúa código, sí la aplicación conceptual. |
+| Segundo parcial (TP final) | Entrega lun 23 o mar 24/11 *(ver [Clase 11](#clase-11-tp))*; el 27/11 conexión obligatoria | Informe grupal (3 o 4 personas) utilizando las bases de la Encuesta Permanente de Hogares (INDEC). No se evalúa código, sí la aplicación conceptual. |
 | Corrección TP final | 4/12 | Última clase — defensa individual y oral (no obligatoria para todos; el profesor puede citar puntualmente a quien lo considere) |
 | Recuperatorio TP final | 4/12 | — |
 | Finales / última instancia de recuperatorio | 11/12 | Examen integrador (nota máx. 4) para quienes no regularizaron |
@@ -539,7 +550,8 @@ Las transformaciones permiten optimizar el análisis: trabajar con otras distrib
 <summary><a id="clase-5"></a><font color="#1A7F37"><strong>Clase 5 — 25/9 · Análisis exploratorio de datos y estadística descriptiva</strong></font></summary>
 
 [![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Análisis_estadístico-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/04%20-%20An%C3%A1lisis%20estad%C3%ADstico-1.pdf)
-[![Ver PDF](https://img.shields.io/badge/📝_Ver_PDF-Ejercicios_Clase_5-6E40C9?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Ejercicios/ejercicios%20clase%204-6.pdf)
+[![Ver PDF](https://img.shields.io/badge/📝_Ver_PDF-Ejercicios_Clase_5-6E40C9?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Ejercicios/Ejercicios%20clase%205.pdf)
+[![Ver PDF](https://img.shields.io/badge/📝_Ver_PDF-Ejercicios_Clase_4--6-6E40C9?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Ejercicios/ejercicios%20clase%204-6.pdf)
 
 *(Esta clase corresponde al tema "Análisis exploratorio de datos y estadística descriptiva" del cronograma original, previsto para el 18/9, pero se dictó efectivamente el 25/9 — el tema "Visualización de datos", originalmente del 25/9, quedó pendiente para después del parcial.)*
 
@@ -709,10 +721,12 @@ Estos tres gráficos son **univariados**: analizan la frecuencia de una sola var
 
 #### <a id="clase-7-tp-final"></a><font color="#1A7F37">Trabajo práctico final (segundo parcial)</font>
 
+[![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Consigna_TP_final-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/TP%20final.pdf)
+
 - El segundo parcial **no es un examen escrito**: es un **Trabajo Práctico Final** grupal (grupos de **3 o 4 personas**), con entrega de un informe escrito usando las bases de la Encuesta Permanente de Hogares (EPH, INDEC).
 - Se evalúa la **aplicación conceptual** de lo visto en la materia — no se evalúa el código en sí.
 - La consigna se sube recién **después del recuperatorio del primer parcial** (16/10), para no solaparla con el estudio del recuperatorio.
-- **Primera entrega:** 27/11. Si hay errores, se marcan correcciones a resolver para el 4/12 (última clase).
+- **Primera entrega:** *(actualizado en la [Clase 11](#clase-11-tp): lunes 23 o martes 24/11; antes se había indicado 27/11).* Si hay errores, se marcan correcciones a resolver para el 4/12 (última clase).
 - La **defensa es individual y oral**, pero no obligatoria para todos los integrantes del grupo — el profesor puede citar puntualmente a quienes tengan un trabajo "al borde" para preguntarles sobre decisiones tomadas.
 - Recomendación del profesor: no acumular los ejercicios prácticos de cada clase, porque anticipan buena parte de lo que después hay que resolver en el trabajo práctico final.
 
@@ -730,6 +744,9 @@ Estos tres gráficos son **univariados**: analizan la frecuencia de una sola var
 <details>
 <summary><a id="clase-8"></a><font color="#1A7F37"><strong>Clase 8 — 23/10 · Lenguaje R y bases de datos NoSQL</strong></font></summary>
 
+[![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Introducción_a_R-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/05%20-%20Introducci%C3%B3n%20a%20R-5.pdf)
+[![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Bases_de_datos_columnares-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/05%20-%20Bda%20columnares.pdf)
+
 > *Nota: en el cronograma original esta fecha figuraba como "Integración de fuentes / SQL con pandas / Cassandra". La clase del 23/10 se dedicó al detalle de la consigna del trabajo práctico final, a una introducción al lenguaje R y a una introducción teórica a las bases de datos NoSQL (teorema CAP y Cassandra, en reemplazo de "SQL con pandas").*
 
 #### <a id="clase-8-tp-consigna"></a><font color="#9A6700">Trabajo práctico final: detalles de la consigna</font>
@@ -742,7 +759,7 @@ Estos tres gráficos son **univariados**: analizan la frecuencia de una sola var
   > *⚠️ Mencionado explícitamente como criterio de corrección: la información presentada tiene que ser accesible para quien lee el informe.*
 - **Aprobación directa:** además de lo anterior, se exige demostrar conocimientos de modelado estadístico (contenido de las últimas clases de la cursada), con un **R² superior a 0,3**, sin aplicar ninguna transformación a la variable original.
 - La consigna se publica en el campus en los días posteriores a esta clase.
-- El 27/11 (primera entrega) el profesor marca las correcciones si las hay, para volver a presentar el trabajo corregido aproximadamente para el 1/12, antes de la última clase (4/12).
+- *(Fecha actualizada en la [Clase 11](#clase-11-tp): entrega 23 o 24/11.)* El 27/11 el profesor marca las correcciones si las hay, para volver a presentar el trabajo corregido aproximadamente para el 1/12, antes de la última clase (4/12).
 - Quienes no lleguen a regularizar la materia con los parciales, pueden hacerlo igualmente el 11/12 en el examen integrador (ver [Exámenes](#funcionamiento-examenes)).
 
 #### <a id="clase-8-r"></a><font color="#1A7F37">Lenguaje R: características y comparación con Python</font>
@@ -793,7 +810,9 @@ Estos tres gráficos son **univariados**: analizan la frecuencia de una sola var
 <details>
 <summary><a id="clase-9"></a><font color="#1A7F37"><strong>Clase 9 — 30/10 · Conceptos básicos del modelado de datos</strong></font></summary>
 
-> *⚠️ Nota sobre la fecha de entrega del TP final: en esta clase el profesor mencionó como referencia "el 23" (aproximadamente tres semanas desde esta clase) al recordar la fecha de entrega, mientras que en clases anteriores había indicado el 27/11. Convendría confirmar la fecha exacta en el campus.*
+[![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Modelado-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/06%20-%20Modelado%20%283%29.pdf)
+
+> *⚠️ Nota sobre la fecha de entrega del TP final: en esta clase el profesor mencionó como referencia "el 23" (aproximadamente tres semanas desde esta clase) al recordar la fecha de entrega, mientras que en clases anteriores había indicado el 27/11. Aclarado en la [Clase 11](#clase-11-tp): la entrega es el lunes 23 o martes 24/11.*
 
 #### <a id="clase-9-estadistico-vs-automatico"></a><font color="#1A7F37">Modelado estadístico vs. aprendizaje automático</font>
 
@@ -863,6 +882,9 @@ Ejemplo trabajado en clase con las variables peso y altura:
 
 <details>
 <summary><a id="clase-10"></a><font color="#1A7F37"><strong>Clase 10 — 6/11 · Modelos de regresión</strong></font></summary>
+
+[![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Regresión-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/06%20-%20Regresi%C3%B3n-1.pdf)
+[![Ver código](https://img.shields.io/badge/💻_Ver_código-Ejemplo_regresión_(R)-2EA44F?style=for-the-badge)](https://github.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/blob/master/Material/06%20-%20Ejemplo%20regresion%282%29.R)
 
 > *Nota: en el cronograma original, la Clase 10 figuraba como "Modelos de clasificación" y la Clase 11 como "Modelos de regresión". En la práctica el orden se invirtió: el 6/11 se dictó regresión. Al cierre de la clase el profesor adelantó que la siguiente profundizará en árboles de decisión y regresión, que quizás no se vea clustering como estaba previsto, y que clasificación quedaría para la última clase.*
 
@@ -938,14 +960,120 @@ Permiten comparar modelos de distinta naturaleza (ej. un árbol de decisión con
 </details>
 
 <details>
-<summary><a id="clase-11"></a><font color="#1A7F37"><strong>Clase 11 — 13/11 · Modelos de regresión</strong></font></summary>
+<summary><a id="clase-11"></a><font color="#1A7F37"><strong>Clase 11 — 13/11 · Árboles de decisión y modelos de ensamble</strong></font></summary>
 
-*Pendiente.*
+[![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Árboles_de_decisión-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/06%20-%20%C3%81rboles%20de%20decisi%C3%B3n.pdf)
+
+> *Nota sobre el cronograma: el cronograma original indicaba "Modelos de regresión" para esta clase, pero la regresión se dictó en la [Clase 10](#clase-10). Esta clase profundizó los árboles de decisión y presentó los modelos de ensamble, en línea con el punto 4 del TP final (modelado).*
+
+El profesor explicó que en cuatrimestres anteriores muchos grupos usaron correctamente modelos que no se habían visto en clase (sugeridos por herramientas de IA), por lo que la clase busca dar una base conceptual de árboles y ensambles. Es una clase nueva, subida al campus en la sección de apuntes. Bibliografía optativa: *Machine Learning* de Mitchell (1997, cap. 3) y el libro de McKinney (Python para análisis de datos).
+
+### <a id="clase-11-tp"></a><font color="#9A6700">Novedades del TP final (entrega, grupos, metodología)</font>
+
+> ⚠️ **Fecha de entrega:** **lunes 23 o martes 24 de noviembre** (no el 27/11). El profesor aclaró que el 27/11 el trabajo ya debe estar corregido (hay cuatro divisiones), por lo que la entrega se ubica entre el 23 y el 24. *Esto reemplaza lo dicho en clases anteriores (27/11 y "el 23").*
+
+- **Inscripción de grupos:** tarea en el campus (pestaña de subdivisión). Una persona por grupo carga nombre y apellido de los integrantes y los **aglomerados elegidos**. Es solo la inscripción; el TP se entrega en otra tarea posterior.
+- **Períodos:** usar **todos los trimestres disponibles**. 2016 arranca en el 2.º trimestre y 2026 llega hasta el 2.º trimestre. No hay problema con que algunos años tengan menos datos.
+- **Análisis trimestral, no anual:** se analizan los cuatro trimestres de cada año (aproximadamente 40 archivos en total, sin llegar a 40 exactos).
+- ⚠️ **Ponderadores:** hay cuatro ponderadores y cada variable usa el que le corresponde, según el diseño de registro. Ejemplos: `PONDERA` para estimar desocupación; `PONDIIO` corrige la no respuesta de ingresos de la ocupación principal; `PONDII` para ingresos individuales. Trabajar sin ponderación es un error.
+- ⚠️ **Otras recomendaciones recurrentes del profesor:** trabajar bien los ingresos y la deflación, usar correctamente los ponderadores y cuidar la elección de modelos y la parte de modelado.
+
+### <a id="clase-11-mitchell"></a><font color="#1A7F37">Introducción: definición de Mitchell</font>
+
+Según Mitchell (cap. 3), el aprendizaje mediante árboles de decisión es uno de los métodos más utilizados y prácticos para la inferencia inductiva: aproxima funciones de valores discretos, es robusto ante datos ruidosos y capaz de aprender expresiones disyuntivas.
+
+- **Vigencia:** con datos estructurados, los árboles (y especialmente sus ensambles) suelen rendir mejor que las redes neuronales y consumen muchos menos recursos. Las redes neuronales rinden más con datos no estructurados.
+- **Expresiones disyuntivas:** en cada nodo se abren dos caminos (árboles binarios).
+- **Robustez ante ruido:** no es automática; depende de usar bien el árbol (ver [sobreajuste](#clase-11-sobreajuste)). A diferencia de la regresión lineal, no tiene coeficientes, por lo que **no sufre el problema de apalancamiento (*leverage*)** de los valores extremos visto en la [Clase 10](#clase-10-diagnostico); su problema típico es el sobreajuste.
+- **Espacio de hipótesis completamente expresivo:** permite usar todas las variables, preguntar por rangos y distribuciones, y captar tanto relaciones lineales como no lineales.
+- **Sesgo inductivo:** preferencia por árboles pequeños frente a grandes (por eso conviene limitar el tamaño).
+- Mitchell presenta los algoritmos básicos (ID3 y C4.5); luego evolucionaron a formas más avanzadas.
+
+### <a id="clase-11-anatomia"></a><font color="#1A7F37">Anatomía de un árbol de decisión</font>
+
+- **Nodo raíz:** la primera pregunta.
+- **Ramas:** las rutas según la respuesta.
+- **Hojas:** el resultado final (predicción).
+
+Ejemplo (¿se juega al tenis?): si llueve → no se juega (hoja); si no llueve se pregunta si hay viento fuerte → si hay, no se juega; si no hay, se juega.
+
+### <a id="clase-11-algoritmo"></a><font color="#1A7F37">Construcción del árbol e hiperparámetros</font>
+
+El código visto en clase (Colab) tiene una clase `Nodo` (arquitectura: raíz y hojas) y una clase de árbol de decisión (métodos para construirlo y predecir). Pasos:
+
+1. Decidir **qué atributo (variable)** va en la raíz.
+2. **Particionar** los datos, estimando también un **umbral o punto de corte**.
+3. Repetir recursivamente hasta cumplir un límite de hiperparámetros o llegar a **nodos puros** (por ejemplo, todos los casos positivos), aunque no se haya alcanzado la profundidad máxima.
+
+> ⚠️ **Hiperparámetros** (no son lo mismo que los parámetros de una regresión): se definen **antes** del entrenamiento y no son resultado del ajuste. Los dos fundamentales en árboles son la **profundidad máxima** (`max_depth`) y el **tamaño mínimo del nodo** (`min_samples_split`).
+
+Ejemplo de la clase: en el árbol que se viene viendo, la variable de la raíz es **nivel educativo** y el umbral es tener o no estudios universitarios (quienes no, derivan a ingresos más bajos).
+
+### <a id="clase-11-entropia"></a><font color="#1A7F37">Entropía y ganancia de información</font>
+
+¿Cómo se elige la mejor variable y el mejor corte? Con la **entropía**, medida de la impureza de un conjunto (Mitchell). Para una clasificación binaria:
+
+`Entropía(S) = − p₊ · log₂(p₊) − p₋ · log₂(p₋)`
+
+- Vale **0** cuando todas las respuestas son del mismo tipo (máxima pureza) y **1** cuando están 50% y 50%.
+- La **ganancia de información (*information gain*)** compara la entropía antes y después de cada partición posible; se elige la variable y el punto de corte con mayor ganancia (entropía más cercana a cero).
+- **Variable cuantitativa:** en lugar de entropía se busca **reducir la varianza** (o el error cuadrático medio), métricas parecidas.
+
+**Ejemplo (ingreso según nivel educativo, 7 casos):** el algoritmo prueba umbrales. Cortar entre "primario completo como máximo" y el resto da medias de 12.000 y 23.500. Cortar en estudios universitarios da medias de 13.000 (primeras cuatro categorías) y 32.500 (últimas dos): los grupos quedan mucho más homogéneos internamente (menor varianza) y las medias más separadas entre sí. Por eso ese es el mejor corte.
+
+### <a id="clase-11-sobreajuste"></a><font color="#9A6700">Sobreajuste</font>
+
+Un árbol demasiado profundo, o con nodos demasiado pequeños, **memoriza datos puntuales** y saca conclusiones de muestras muy chicas, por lo que no generaliza. Se relaciona con la [ley de los grandes números](#clase-1-ley-grandes-numeros): más muestra por nodo, más robustez.
+
+**Ejemplo de la clase (hinchas de fútbol en Avellaneda):** con relevamiento de 30 de Boca, 28 de River, 20 de Independiente, 20 de Racing y unos pocos de clubes chicos (San Lorenzo, San Telmo, Excursionistas, Sacachispas, Arsenal, etc.):
+
+- Con **tamaño mínimo de nodo = 1** y mucha profundidad, el modelo llega a nodos de un único hincha de un club chico y "se aprende de memoria" ese caso. Aplicado en otra región (por ejemplo Tucumán) no funciona, y reproduce el **sesgo de los datos** con los que se entrenó.
+- Con **tamaño mínimo de nodo = 15** y poca profundidad, solo quedan nodos dominados por los clubes grandes, que sí son extrapolables.
+- Lo mismo vale para ingresos: un ingreso excesivamente alto por azar no debería definir una hoja.
+
+**Analogía del profesor:** el sobreajuste es como estudiar de memoria para un parcial: se repiten definiciones palabra por palabra, pero no se entiende la lógica subyacente. El árbol nunca "entiende", pero se puede lograr que generalice o que se adapte en exceso a sus datos.
+
+> ⚠️ **Cómo detectarlo:** separar conjuntos de entrenamiento, prueba y evaluación (visto en clases anteriores). Con sobreajuste, las métricas son muy buenas en entrenamiento y **caen abruptamente** con datos nuevos.
+
+### <a id="clase-11-sesgo-varianza"></a><font color="#1A7F37">Trade-off sesgo–varianza</font>
+
+- **Sesgo:** puede venir de los **datos** (ejemplo de Avellaneda vs. Tucumán) o del **modelo**, si es excesivamente simple: árbol con hojas muy grandes (`min_samples_split` alto o poca profundidad) que predice solo las categorías mayoritarias (por ejemplo, "todos son de River o Boca"). Es el **subajuste (*underfitting*)**.
+- **Varianza excesiva:** el **sobreajuste**; el modelo se adapta al ruido del entrenamiento y falla ante datos nuevos.
+- **Objetivo:** un punto medio, sin caer en ninguno de los dos extremos. Se logra con **optimización de hiperparámetros**: probar distintas combinaciones y medir el rendimiento con validación cruzada o con conjuntos de entrenamiento/prueba/evaluación.
+
+### <a id="clase-11-ensambles"></a><font color="#9A6700">Modelos de ensamble: Random Forest y Boosting</font>
+
+Siguiendo la lógica de que más muestra y más variables es mejor, **muchos árboles trabajando en conjunto, aun siendo imprecisos, superan a un único árbol**. Un ensamble es la combinación de muchos árboles. Hay dos grandes familias:
+
+| | **Random Forest** (bosque aleatorio) | **Boosting** (ej. XGBoost) |
+|---|---|---|
+| Objetivo | Reducir la **varianza** | Reducir el **sesgo** |
+| Cómo | Muchos árboles **en paralelo**, cada uno con una submuestra de registros y de variables (por defecto, raíz cuadrada del total de variables) | Árboles **secuenciales**: se parte de un árbol muy simple (con subajuste), se calculan sus errores (residuos) y cada nuevo árbol corrige al anterior, cientos o miles de veces |
+| Predicción | Cualitativa: **votación** (gana la clase más repetida). Cuantitativa: **media** | Ponderadores que se van corrigiendo iteración a iteración |
+| Muestreo | ***Bagging*** (*bootstrap aggregating*) | — |
+| Costo computacional | Menor (paralelizable) | Mayor (no se puede paralelizar), aunque hoy hay implementaciones optimizadas |
+
+Ejemplo de Random Forest: con 9 variables y 10.000 registros, un árbol usa 1.000 registros y 3 variables; otro, otros 1.000 registros y otras 3 variables; y así sucesivamente.
+
+> ⚠️ **Relevancia para el TP:** estos son los dos tipos de modelos que probablemente sugiera una IA para el punto 4. Conviene entender cómo funcionan antes de usarlos.
+
+### <a id="clase-11-librerias"></a><font color="#1A7F37">Librerías</font>
+
+- **Python:** `scikit-learn` (`sklearn`) incluye ambos algoritmos.
+- **R:** librería `xgboost` para boosting.
+
+### <a id="clase-11-defensa"></a><font color="#9A6700">Defensa y correcciones del TP</font>
+
+> ⚠️ **El 27/11 todos deben conectarse.** La defensa es solo para grupos puntuales: a algunos el profesor les adelantará la nota (aprobados), y otros pasarán a un aula paralela para revisar errores y correcciones, o para hacer una defensa si están al borde. Quien deba corregir tendría el fin de semana y el lunes para hacerlo.
+
+> *⚠️ Inconsistencia a confirmar en el campus: el profesor se refirió a la clase del 20/11 como "la última clase", mientras que el cronograma sigue mostrando instancias evaluatorias el 27/11 y el 4/12.*
 
 </details>
 
 <details>
 <summary><a id="clase-12"></a><font color="#1A7F37"><strong>Clase 12 — 20/11 · Modelos de clustering</strong></font></summary>
+
+[![Ver PDF](https://img.shields.io/badge/📄_Ver_PDF-Embeddings-0A66C2?style=for-the-badge)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/LautaroSantiago/Introduccion-Analisis-Datos-UTN/master/Material/06%20-%20Embeddings-2.pdf)
 
 *Pendiente.*
 
@@ -954,7 +1082,7 @@ Permiten comparar modelos de distinta naturaleza (ej. un árbol de decisión con
 <details>
 <summary><a id="eval-27-11"></a><font color="#9A6700">🟣 27/11 · Defensa TP final</font></summary>
 
-**Fecha evaluatoria.** Segundo parcial: defensa del trabajo práctico final (informe con bases de la Encuesta Permanente de Hogares — INDEC).
+**Fecha evaluatoria.** Segundo parcial: defensa del trabajo práctico final (informe con bases de la Encuesta Permanente de Hogares — INDEC). El TP se entrega el 23 o 24/11; el 27/11 todos deben conectarse: algunos reciben la nota previamente y otros pasan a un aula paralela para correcciones o defensa (ver [Clase 11](#clase-11-defensa)).
 
 </details>
 
